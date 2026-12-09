@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escola Ipê Amarelo | Ensino Fundamental e Médio em São Luís</title>
+<meta name="description" content="Escola de Ensino Fundamental e Médio no Turu, em São Luís - MA. Turmas pequenas, período integral e cursos extras. Projeto conceito para portfólio.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5/700.css">
+<style>
+:root{
+  --lousa:#1E4D3B;     /* verde de quadro-negro */
+  --lousa-esc:#163A2C;
+  --ipe:#F5C518;       /* amarelo do ipê */
+  --fundo:#F3F6F4;
+  --branco:#FFFFFF;
+  --tinta:#17231D;
+  --cinza:#55635B;
+  --linha:#D5DED8;
+  --ceu:#2C6FB7;
+  --titulo:"Bricolage Grotesque Variable","Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --texto:"Atkinson Hyperlegible",Verdana,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:var(--texto);font-size:17px;line-height:1.6;color:var(--tinta);background:var(--fundo)}
+a{color:var(--ceu)}
+:focus-visible{outline:3px solid var(--ipe);outline-offset:3px}
+.container{width:min(1140px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--titulo);line-height:1.08;letter-spacing:-.015em;font-weight:700}
+h1{font-size:clamp(2.4rem,5.4vw,4.1rem);font-weight:800}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:.5rem}
+h3{font-size:1.3rem}
+.intro{color:var(--cinza);max-width:58ch;font-size:1.06rem}
+section{padding:5rem 0}
+.cabeca{margin-bottom:2.4rem}
+
+.btn{display:inline-block;font:700 1rem var(--texto);padding:.85rem 1.35rem;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-ipe{background:var(--ipe);color:var(--tinta)}
+.btn-ipe:hover{background:#FFD43B}
+.btn-claro{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-claro:hover{background:rgba(255,255,255,.1)}
+
+/* topo */
+.topo{background:var(--branco);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:20}
+.topo .container{display:flex;align-items:center;justify-content:space-between;height:70px;gap:1rem}
+.marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--lousa);font-family:var(--titulo);font-weight:800;font-size:1.35rem;line-height:1}
+.marca svg{width:38px;height:38px;flex:none}
+.marca small{display:block;font:400 .78rem var(--texto);color:var(--cinza);margin-top:2px}
+.menu ul{display:flex;gap:1.5rem;list-style:none}
+.menu a{color:var(--tinta);text-decoration:none;font-weight:700;font-size:.97rem}
+.menu a:hover{color:var(--lousa);text-decoration:underline;text-decoration-color:var(--ipe);text-decoration-thickness:3px;text-underline-offset:6px}
+.abrir-menu{display:none;font:700 .95rem var(--texto);background:none;border:2px solid var(--linha);border-radius:999px;padding:.45rem .9rem;color:var(--tinta);cursor:pointer}
+
+/* hero */
+.hero{background:var(--lousa);color:#fff;padding:4.5rem 0 5rem;position:relative;overflow:hidden}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;position:relative}
+.hero p.sub{color:#CFE0D7;font-size:1.15rem;max-width:44ch;margin:1.2rem 0 2rem}
+.hero .acoes{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero .giz{position:absolute;right:-60px;top:-40px;width:340px;opacity:.12;pointer-events:none}
+
+/* localizador de turma */
+.turma{background:var(--branco);color:var(--tinta);border-radius:18px;padding:1.8rem;box-shadow:0 24px 50px -24px rgba(0,0,0,.5)}
+.turma h2{font-size:1.5rem;margin-bottom:.3rem}
+.turma p.ajuda{color:var(--cinza);font-size:.95rem}
+.idade{display:flex;align-items:baseline;gap:.5rem;margin:1.3rem 0 .4rem}
+.idade output{font-family:var(--titulo);font-size:3.6rem;font-weight:800;line-height:1;color:var(--lousa)}
+.idade span{font-weight:700;color:var(--cinza)}
+input[type=range]{width:100%;accent-color:var(--lousa);height:28px;cursor:pointer}
+.marcas-idade{display:flex;justify-content:space-between;font-size:.8rem;color:var(--cinza)}
+.resultado{margin-top:1.2rem;border-top:2px dashed var(--linha);padding-top:1.1rem;display:grid;gap:.55rem}
+.resultado .serie{font-family:var(--titulo);font-weight:800;font-size:1.45rem;color:var(--tinta)}
+.selo{display:inline-block;background:#FFF4C7;color:#5C4700;font-weight:700;font-size:.85rem;border-radius:999px;padding:.15rem .7rem;margin-right:.3rem}
+.resultado p{color:var(--cinza);font-size:.96rem}
+
+/* níveis */
+.niveis .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.nivel{background:var(--branco);border-radius:16px;padding:1.7rem;border-top:8px solid var(--lousa)}
+.nivel:nth-child(2){border-top-color:var(--ceu)}
+.nivel:nth-child(3){border-top-color:var(--ipe)}
+.nivel .faixa{color:var(--cinza);font-weight:700;font-size:.93rem;margin:.25rem 0 .8rem}
+.nivel ul{padding-left:1.1rem;color:var(--cinza);display:grid;gap:.3rem;font-size:.97rem}
+
+/* cursos */
+.cursos{background:var(--branco)}
+.cursos .grade{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:start}
+.lista-cursos{list-style:none;display:grid;gap:0}
+.lista-cursos li{display:grid;grid-template-columns:56px 1fr auto;gap:1rem;align-items:center;padding:1.15rem 0;border-bottom:1px solid var(--linha)}
+.lista-cursos li:first-child{border-top:1px solid var(--linha)}
+.lista-cursos svg{width:48px;height:48px}
+.lista-cursos p{color:var(--cinza);font-size:.95rem}
+.lista-cursos .quando{font-size:.88rem;font-weight:700;color:var(--lousa);text-align:right;white-space:nowrap}
+
+/* avisos */
+.avisos .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.aviso{background:var(--branco);border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.aviso time{font-weight:700;color:var(--lousa);font-size:.9rem}
+.aviso p{color:var(--cinza);font-size:.96rem}
+.aviso.destaque{background:var(--ipe)}
+.aviso.destaque time,.aviso.destaque p{color:var(--tinta)}
+
+/* área de pais e alunos */
+.area{background:var(--lousa-esc);color:#fff}
+.area .intro{color:#CFE0D7}
+.atalhos{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+.atalho{font:inherit;color:#fff;text-align:left;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);border-radius:14px;padding:1.3rem;cursor:pointer;display:grid;gap:.5rem}
+.atalho:hover{border-color:var(--ipe);background:rgba(255,255,255,.1)}
+.atalho svg{width:30px;height:30px}
+.atalho b{font-family:var(--titulo);font-size:1.1rem}
+.atalho span{color:#CFE0D7;font-size:.9rem}
+.nota-demo{margin-top:1.2rem;min-height:1.6em;color:var(--ipe);font-weight:700}
+
+/* matrícula */
+.matricula .grade{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.passos{list-style:none;counter-reset:p;display:grid;gap:1.3rem;margin-top:1.8rem}
+.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:1rem}
+.passos li::before{content:counter(p);width:44px;height:44px;border-radius:50%;background:var(--ipe);display:grid;place-items:center;font-family:var(--titulo);font-weight:800;font-size:1.2rem}
+.passos p{color:var(--cinza);font-size:.96rem}
+form{background:var(--branco);border-radius:18px;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+form h3{grid-column:1/-1}
+.campo{display:grid;gap:.35rem;align-content:start}
+.campo.inteiro{grid-column:1/-1}
+label{font-weight:700;font-size:.93rem}
+input:not([type=range]),select,textarea{font:inherit;font-size:1rem;padding:.75rem .9rem;border:1.5px solid #AFBDB4;border-radius:10px;background:#fff;color:var(--tinta);width:100%}
+input:not([type=range]):focus,select:focus,textarea:focus{outline:none;border-color:var(--lousa);box-shadow:0 0 0 3px rgba(245,197,24,.6)}
+textarea{min-height:100px;resize:vertical}
+.erro{color:#B3261E;font-size:.85rem;min-height:1em}
+[aria-invalid="true"]{border-color:#B3261E!important}
+form .btn{grid-column:1/-1;justify-self:start;background:var(--lousa);color:#fff}
+form .btn:hover{background:var(--lousa-esc)}
+.confirmacao{grid-column:1/-1;display:none;background:#E6F3EC;border-left:5px solid var(--lousa);padding:1rem 1.2rem;border-radius:8px}
+.confirmacao.visivel{display:block}
+
+/* rodapé */
+footer{background:var(--tinta);color:#B9C7BF;padding:3.2rem 0 2rem;font-size:.95rem}
+footer .grade{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem;margin-bottom:2.2rem}
+footer h3{color:#fff;font-size:1.05rem;margin-bottom:.7rem}
+footer ul{list-style:none;display:grid;gap:.4rem}
+footer a{color:#B9C7BF;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .marca{color:#fff}
+footer .marca small{color:#B9C7BF}
+.conceito{border-top:1px solid rgba(255,255,255,.14);padding-top:1.3rem;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+@media (max-width:980px){
+  .hero .container,.cursos .grade,.matricula .grade{grid-template-columns:1fr}
+  .niveis .grade,.avisos .grade{grid-template-columns:1fr 1fr}
+  .atalhos{grid-template-columns:1fr 1fr}
+  footer .grade{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .menu{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--linha)}
+  .menu.aberto{display:block}
+  .menu ul{flex-direction:column;gap:0;padding:.4rem 20px 1rem}
+  .menu a{display:block;padding:.75rem 0}
+  .abrir-menu{display:block}
+  .topo .btn{display:none}
+  .marca small{display:none}
+  .hero{padding:3rem 0 3.5rem}
+  section{padding:3.8rem 0}
+  .niveis .grade,.avisos .grade,.atalhos{grid-template-columns:1fr}
+  .lista-cursos li{grid-template-columns:44px 1fr}
+  .lista-cursos svg{width:40px;height:40px}
+  .lista-cursos .quando{grid-column:2;text-align:left}
+  form{grid-template-columns:1fr;padding:1.4rem}
+  footer .grade{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="#inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1E4D3B"/><g fill="#F5C518"><ellipse cx="20" cy="11" rx="5" ry="7"/><ellipse cx="20" cy="29" rx="5" ry="7"/><ellipse cx="11" cy="20" rx="7" ry="5"/><ellipse cx="29" cy="20" rx="7" ry="5"/></g><circle cx="20" cy="20" r="4" fill="#E0A800"/></svg>
+      <span>Escola Ipê Amarelo<small>Ensino Fundamental e Médio</small></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#ensino">Ensino</a></li>
+        <li><a href="#cursos">Cursos</a></li>
+        <li><a href="#avisos">Avisos</a></li>
+        <li><a href="#pais-e-alunos">Pais e alunos</a></li>
+        <li><a href="#matricula">Matrícula</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ipe" href="#matricula">Agendar visita</a>
+    <button class="abrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-labelledby="titulo">
+    <svg class="giz" viewBox="0 0 200 200" aria-hidden="true"><g fill="#F5C518"><ellipse cx="100" cy="45" rx="26" ry="42"/><ellipse cx="100" cy="155" rx="26" ry="42"/><ellipse cx="45" cy="100" rx="42" ry="26"/><ellipse cx="155" cy="100" rx="42" ry="26"/></g></svg>
+    <div class="container">
+      <div>
+        <h1 id="titulo">Do 1º ano ao Ensino Médio, perto de casa.</h1>
+        <p class="sub">Turmas de até 25 alunos, período integral opcional e robótica desde o Fundamental I. Estamos no Turu, em São Luís, há 18 anos.</p>
+        <div class="acoes">
+          <a class="btn btn-ipe" href="#matricula">Agendar uma visita</a>
+          <a class="btn btn-claro" href="#ensino">Conhecer o ensino</a>
+        </div>
+      </div>
+
+      <div class="turma" aria-labelledby="t-turma">
+        <h2 id="t-turma">Qual é a turma do seu filho?</h2>
+        <p class="ajuda">Mova para a idade que ele terá em 31 de março de 2027.</p>
+        <div class="idade"><output id="saida-idade" for="idade">8</output><span>anos</span></div>
+        <input type="range" id="idade" min="6" max="17" value="8" aria-label="Idade do aluno">
+        <div class="marcas-idade" aria-hidden="true"><span>6</span><span>10</span><span>14</span><span>17</span></div>
+        <div class="resultado" aria-live="polite">
+          <div class="serie" id="serie">3º ano</div>
+          <div><span class="selo" id="segmento">Fundamental I</span><span class="selo" id="turno">Manhã ou tarde</span></div>
+          <p id="detalhe">Alfabetização consolidada, leitura em voz alta toda semana e primeiras aulas de robótica com peças de montar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="niveis" id="ensino" aria-labelledby="t-ensino">
+    <div class="container">
+      <div class="cabeca">
+        <h2 id="t-ensino">Níveis de ensino</h2>
+        <p class="intro">Seguimos a BNCC em todas as etapas, com material didático próprio e acompanhamento individual de cada aluno.</p>
+      </div>
+      <div class="grade">
+        <article class="nivel">
+          <h3>Fundamental I</h3>
+          <p class="faixa">1º ao 5º ano, de 6 a 10 anos</p>
+          <ul><li>Alfabetização com método fônico</li><li>Uma professora de referência por turma</li><li>Inglês duas vezes por semana</li><li>Integral opcional até as 17h30</li></ul>
+        </article>
+        <article class="nivel">
+          <h3>Fundamental II</h3>
+          <p class="faixa">6º ao 9º ano, de 11 a 14 anos</p>
+          <ul><li>Professores especialistas por disciplina</li><li>Laboratório de ciências</li><li>Projeto de leitura com um livro por bimestre</li><li>Orientação de estudos no contraturno</li></ul>
+        </article>
+        <article class="nivel">
+          <h3>Ensino Médio</h3>
+          <p class="faixa">1ª à 3ª série, de 15 a 17 anos</p>
+          <ul><li>Preparação para o ENEM desde a 1ª série</li><li>Simulados mensais com correção comentada</li><li>Itinerários em Ciências da Natureza e Linguagens</li><li>Orientação vocacional na 3ª série</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cursos" id="cursos" aria-labelledby="t-cursos">
+    <div class="container grade">
+      <div>
+        <h2 id="t-cursos">Cursos no contraturno</h2>
+        <p class="intro">Abertos a alunos da escola. As vagas são por ordem de inscrição, e a matrícula de cada curso é feita na secretaria.</p>
+      </div>
+      <ul class="lista-cursos">
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="28" height="22" rx="5" fill="#1E4D3B"/><circle cx="19" cy="25" r="3.5" fill="#F5C518"/><circle cx="29" cy="25" r="3.5" fill="#F5C518"/><path d="M24 14V7" stroke="#1E4D3B" stroke-width="3"/><circle cx="24" cy="6" r="3" fill="#2C6FB7"/><rect x="14" y="36" width="5" height="6" fill="#1E4D3B"/><rect x="29" y="36" width="5" height="6" fill="#1E4D3B"/></svg>
+          <div><h3>Robótica educacional</h3><p>Montagem e programação de robôs, do 3º ano ao Ensino Médio, com torneio interno no fim do ano.</p></div>
+          <span class="quando">Ter. e qui.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h22v16H18l-6 5v-5H8z" fill="#2C6FB7"/><path d="M40 20H24v14h8l5 4v-4h3z" fill="#F5C518"/></svg>
+          <div><h3>Inglês</h3><p>Turmas por nível de conversação, com no máximo 12 alunos.</p></div>
+          <span class="quando">Seg. e qua.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#1E4D3B" stroke-width="3"/><path d="M24 16l6 4-2 7h-8l-2-7z" fill="#1E4D3B"/></svg>
+          <div><h3>Futsal e vôlei</h3><p>Treinos na quadra coberta da escola, separados por idade.</p></div>
+          <span class="quando">Seg. a sex.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="26" height="32" rx="3" fill="#F5C518"/><path d="M16 17h14M16 23h14M16 29h9" stroke="#17231D" stroke-width="2.5" stroke-linecap="round"/><path d="M34 30l6-6 3 3-6 6h-3z" fill="#1E4D3B"/></svg>
+          <div><h3>Reforço escolar</h3><p>Português e Matemática em grupos pequenos, indicado pelos professores.</p></div>
+          <span class="quando">Seg. a qui.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="avisos" id="avisos" aria-labelledby="t-avisos">
+    <div class="container">
+      <div class="cabeca">
+        <h2 id="t-avisos">Avisos e notícias</h2>
+        <p class="intro">O que está acontecendo na escola. Os avisos também vão para o grupo de pais de cada turma.</p>
+      </div>
+      <div class="grade">
+        <article class="aviso destaque">
+          <time datetime="2026-12-01">1 de dezembro de 2026</time>
+          <h3>Matrículas 2027 abertas</h3>
+          <p>Rematrícula com desconto até 20 de dezembro. Para novos alunos, as vagas vão até 31 de janeiro ou enquanto houver vaga na turma.</p>
+        </article>
+        <article class="aviso">
+          <time datetime="2026-11-28">28 de novembro de 2026</time>
+          <h3>Feira de ciências do 9º ano</h3>
+          <p>Os alunos apresentaram 22 projetos, entre eles um sistema de irrigação automática para a horta da escola.</p>
+        </article>
+        <article class="aviso">
+          <time datetime="2026-11-20">20 de novembro de 2026</time>
+          <h3>Recesso de fim de ano</h3>
+          <p>Não haverá aulas de 20 de dezembro a 6 de janeiro. A secretaria funciona em horário reduzido, das 8h às 12h.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="pais-e-alunos" aria-labelledby="t-area">
+    <div class="container">
+      <h2 id="t-area">Para pais e alunos</h2>
+      <p class="intro">Os atalhos do dia a dia, em um só lugar.</p>
+      <div class="atalhos">
+        <button class="atalho" data-msg="o boletim abriria no sistema acadêmico da escola."><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="3" width="20" height="24" rx="2" fill="none" stroke="#F5C518" stroke-width="2.5"/><path d="M10 10h10M10 15h10M10 20h6" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round"/></svg><b>Boletim online</b><span>Notas e faltas de cada bimestre</span></button>
+        <button class="atalho" data-msg="o calendário escolar de 2027 abriria em PDF."><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="6" width="22" height="20" rx="2" fill="none" stroke="#F5C518" stroke-width="2.5"/><path d="M4 12h22M10 3v6M20 3v6" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round"/></svg><b>Calendário escolar</b><span>Provas, feriados e eventos</span></button>
+        <button class="atalho" data-msg="o cardápio da semana seria exibido aqui, atualizado pela nutricionista."><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 4v22M5 4v6a3 3 0 0 0 6 0V4M21 26V4c-3 2-4 6-4 10h4" fill="none" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Cardápio da semana</b><span>Lanche e almoço do integral</span></button>
+        <button class="atalho" data-msg="a lista de material de cada série abriria para download."><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 24 20 10l4 4L10 28H6z" fill="none" stroke="#F5C518" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 6l6 6" stroke="#F5C518" stroke-width="2.5"/></svg><b>Lista de material</b><span>Por série, para 2027</span></button>
+      </div>
+      <p class="nota-demo" id="nota-demo" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="matricula" id="matricula" aria-labelledby="t-matricula">
+    <div class="container grade">
+      <div>
+        <h2 id="t-matricula">Matrícula 2027</h2>
+        <p class="intro">Antes de matricular, venha conhecer a escola. A visita leva cerca de 40 minutos.</p>
+        <ol class="passos">
+          <li><div><h3>Agende a visita</h3><p>Pelo formulário ou pelo telefone (98) 3000-0000.</p></div></li>
+          <li><div><h3>Conheça a escola</h3><p>Você visita as salas, conversa com a coordenação e tira suas dúvidas.</p></div></li>
+          <li><div><h3>Avaliação diagnóstica</h3><p>A partir do 2º ano, o aluno faz uma atividade para conhecermos o ponto em que ele está. Não é prova de seleção.</p></div></li>
+          <li><div><h3>Documentos e contrato</h3><p>Certidão de nascimento, histórico escolar, comprovante de residência e documento do responsável.</p></div></li>
+        </ol>
+      </div>
+
+      <form id="form" novalidate>
+        <h3>Agendar visita</h3>
+        <div class="campo">
+          <label for="resp">Nome do responsável</label>
+          <input id="resp" name="resp" autocomplete="name">
+          <span class="erro" id="erro-resp"></span>
+        </div>
+        <div class="campo">
+          <label for="tel">Telefone ou WhatsApp</label>
+          <input id="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="(98) 9 0000-0000">
+          <span class="erro" id="erro-tel"></span>
+        </div>
+        <div class="campo">
+          <label for="serie-form">Série pretendida</label>
+          <select id="serie-form" name="serie"></select>
+        </div>
+        <div class="campo">
+          <label for="periodo">Melhor período para a visita</label>
+          <select id="periodo" name="periodo"><option>Manhã</option><option>Tarde</option></select>
+        </div>
+        <div class="campo inteiro">
+          <label for="obs">Alguma dúvida ou observação?</label>
+          <textarea id="obs" name="obs" placeholder="Ex.: gostaria de saber como funciona o período integral."></textarea>
+        </div>
+        <button class="btn" type="submit">Agendar visita</button>
+        <div class="confirmacao" id="confirmacao" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="grade">
+      <div>
+        <a class="marca" href="#inicio">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#F5C518"/><g fill="#1E4D3B"><ellipse cx="20" cy="11" rx="5" ry="7"/><ellipse cx="20" cy="29" rx="5" ry="7"/><ellipse cx="11" cy="20" rx="7" ry="5"/><ellipse cx="29" cy="20" rx="7" ry="5"/></g></svg>
+          <span>Escola Ipê Amarelo<small>Ensino Fundamental e Médio</small></span>
+        </a>
+        <p style="margin-top:1rem;max-width:34ch">Rua Exemplo, 450, Turu, São Luís - MA</p>
+      </div>
+      <div>
+        <h3>Secretaria</h3>
+        <ul><li>Segunda a sexta, 7h às 18h</li><li>(98) 3000-0000</li><li>secretaria@ipeamarelo.exemplo</li></ul>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <ul><li><a href="#ensino">Ensino</a></li><li><a href="#cursos">Cursos</a></li><li><a href="#avisos">Avisos</a></li><li><a href="#matricula">Matrícula</a></li></ul>
+      </div>
+    </div>
+    <div class="conceito">
+      <span>Projeto conceito: escola, endereço, contatos e notícias fictícios, criados para portfólio.</span>
+      <span>Desenvolvido por Antônio Vinicius Lima Lira</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var anos=["1º ano","2º ano","3º ano","4º ano","5º ano","6º ano","7º ano","8º ano","9º ano","1ª série","2ª série","3ª série"];
+  var detalhes={
+    6:"Início da alfabetização com método fônico, muita brincadeira dirigida e rotina tranquila de adaptação.",
+    7:"Leitura de frases e pequenos textos, matemática com material concreto e as primeiras aulas de inglês.",
+    8:"Alfabetização consolidada, leitura em voz alta toda semana e primeiras aulas de robótica com peças de montar.",
+    9:"Produção de textos, tabuada com jogos e projeto de ciências sobre a natureza da Ilha.",
+    10:"Último ano com professora de referência. Preparação para a mudança ao Fundamental II.",
+    11:"Professores por disciplina e orientação de estudos para criar o hábito de estudar sozinho.",
+    12:"Laboratório de ciências e projeto de leitura com um livro por bimestre.",
+    13:"Introdução à álgebra, redação argumentativa e robótica com programação em blocos.",
+    14:"Feira de ciências e preparação para o Ensino Médio, com conversa sobre escolhas futuras.",
+    15:"Base do Ensino Médio, simulados mensais e escolha do itinerário formativo.",
+    16:"Aprofundamento no itinerário escolhido e simulados no formato do ENEM.",
+    17:"Revisão para o ENEM, redação semanal corrigida e orientação vocacional."
+  };
+  var r=document.getElementById('idade'),out=document.getElementById('saida-idade');
+  function atualizar(){
+    var i=+r.value,idx=i-6;
+    out.textContent=i;
+    document.getElementById('serie').textContent=anos[idx]+(i<=14?" do Ensino Fundamental":" do Ensino Médio");
+    document.getElementById('segmento').textContent=i<=10?"Fundamental I":(i<=14?"Fundamental II":"Ensino Médio");
+    document.getElementById('turno').textContent=i<=10?"Manhã ou tarde":(i<=14?"Manhã":"Manhã, com tardes de simulado");
+    document.getElementById('detalhe').textContent=detalhes[i];
+  }
+  r.addEventListener('input',atualizar);atualizar();
+
+  var sel=document.getElementById('serie-form');
+  anos.forEach(function(a,k){var o=document.createElement('option');o.textContent=a+(k<9?" do Fundamental":" do Médio");sel.appendChild(o)});
+
+  var nota=document.getElementById('nota-demo');
+  document.querySelectorAll('.atalho').forEach(function(b){b.addEventListener('click',function(){nota.textContent="Neste site de exemplo, nada abre. No site real, "+b.dataset.msg})});
+
+  var bm=document.querySelector('.abrir-menu'),menu=document.getElementById('menu');
+  bm.addEventListener('click',function(){var a=menu.classList.toggle('aberto');bm.setAttribute('aria-expanded',a);bm.textContent=a?'Fechar':'Menu'});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('aberto');bm.setAttribute('aria-expanded','false');bm.textContent='Menu'})});
+
+  var f=document.getElementById('form');
+  function marcar(c,m){c.setAttribute('aria-invalid',m?'true':'false');document.getElementById('erro-'+c.id).textContent=m||''}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var ok=true;
+    if(f.resp.value.trim().length<2){marcar(f.resp,'Escreva o nome do responsável.');ok=false}else marcar(f.resp,'');
+    var d=f.tel.value.replace(/\D/g,'');
+    if(d.length<10||d.length>11){marcar(f.tel,'Informe o telefone com DDD.');ok=false}else marcar(f.tel,'');
+    if(!ok){f.querySelector('[aria-invalid="true"]').focus();return}
+    var c=document.getElementById('confirmacao');
+    c.innerHTML='<b>Pedido de visita recebido.</b> A secretaria vai ligar para confirmar o dia e o horário, no período da '+f.periodo.value.toLowerCase()+'.';
+    c.classList.add('visivel');f.reset();
+  });
+})();
+</script>
+</body>
+</html>
