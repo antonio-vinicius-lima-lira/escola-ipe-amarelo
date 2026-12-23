@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escola Ipê Amarelo | Ensino Fundamental e Médio em São Luís</title>
 <meta name="description" content="Escola de Ensino Fundamental e Médio no Turu, em São Luís - MA. Turmas pequenas, período integral e cursos extras. Projeto conceito para portfólio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2220%22%20fill%3D%22%23F5C518%22/%3E%3Cg%20fill%3D%22%231E4D3B%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2211%22%20rx%3D%225%22%20ry%3D%227%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2229%22%20rx%3D%225%22%20ry%3D%227%22/%3E%3Cellipse%20cx%3D%2211%22%20cy%3D%2220%22%20rx%3D%227%22%20ry%3D%225%22/%3E%3Cellipse%20cx%3D%2229%22%20cy%3D%2220%22%20rx%3D%227%22%20ry%3D%225%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://antonio-vinicius-lima-lira.github.io/escola-ipe-amarelo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://antonio-vinicius-lima-lira.github.io/escola-ipe-amarelo/">
+<meta property="og:title" content="Escola Ipê Amarelo | Fundamental e Médio">
+<meta property="og:description" content="Descubra a turma pela idade, veja calendário, cardápio e lista de material. Projeto conceito.">
+<meta property="og:image" content="https://antonio-vinicius-lima-lira.github.io/escola-ipe-amarelo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5/700.css">
@@ -168,6 +179,19 @@ footer .marca small{color:#B9C7BF}
   form{grid-template-columns:1fr;padding:1.4rem}
   footer .grade{grid-template-columns:1fr}
 }
+
+section{scroll-margin-top:70px}
+.atalho[aria-expanded=true]{outline:3px solid var(--ipe);outline-offset:-3px}
+.painel-area{background:var(--branco);color:var(--tinta);border-radius:14px;padding:1.8rem;margin-top:1.4rem}
+.painel-area h3{margin-bottom:.3rem}
+.painel-area p{color:var(--cinza)}
+.rolar{overflow-x:auto;margin-top:1rem}
+.painel-area table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.painel-area th,.painel-area td{text-align:left;padding:.65rem .8rem .65rem 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.painel-area thead th{color:var(--cinza);font-size:.92rem}
+.painel-area ul{margin:1rem 0 0 1.2rem;display:grid;gap:.35rem}
+.painel-area select{font:inherit;min-height:48px;padding:.5rem .8rem;margin-top:.4rem;border:1.5px solid #7D8B83;border-radius:10px;background:#fff;color:var(--tinta);max-width:100%}
+.painel-area label{display:block;font-weight:700;margin-top:1rem}
 </style>
 </head>
 <body>
@@ -308,12 +332,12 @@ footer .marca small{color:#B9C7BF}
       <h2 id="t-area">Para pais e alunos</h2>
       <p class="intro">Os atalhos do dia a dia, em um só lugar.</p>
       <div class="atalhos">
-        <button class="atalho" data-msg="o boletim abriria no sistema acadêmico da escola."><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="3" width="20" height="24" rx="2" fill="none" stroke="#F5C518" stroke-width="2.5"/><path d="M10 10h10M10 15h10M10 20h6" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round"/></svg><b>Boletim online</b><span>Notas e faltas de cada bimestre</span></button>
-        <button class="atalho" data-msg="o calendário escolar de 2027 abriria em PDF."><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="6" width="22" height="20" rx="2" fill="none" stroke="#F5C518" stroke-width="2.5"/><path d="M4 12h22M10 3v6M20 3v6" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round"/></svg><b>Calendário escolar</b><span>Provas, feriados e eventos</span></button>
-        <button class="atalho" data-msg="o cardápio da semana seria exibido aqui, atualizado pela nutricionista."><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 4v22M5 4v6a3 3 0 0 0 6 0V4M21 26V4c-3 2-4 6-4 10h4" fill="none" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Cardápio da semana</b><span>Lanche e almoço do integral</span></button>
-        <button class="atalho" data-msg="a lista de material de cada série abriria para download."><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 24 20 10l4 4L10 28H6z" fill="none" stroke="#F5C518" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 6l6 6" stroke="#F5C518" stroke-width="2.5"/></svg><b>Lista de material</b><span>Por série, para 2027</span></button>
+        <button class="atalho" data-painel="boletim" aria-expanded="false" aria-controls="painel"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="3" width="20" height="24" rx="2" fill="none" stroke="#F5C518" stroke-width="2.5"/><path d="M10 10h10M10 15h10M10 20h6" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round"/></svg><b>Boletim online</b><span>Notas e faltas de cada bimestre</span></button>
+        <button class="atalho" data-painel="calendario" aria-expanded="false" aria-controls="painel"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="6" width="22" height="20" rx="2" fill="none" stroke="#F5C518" stroke-width="2.5"/><path d="M4 12h22M10 3v6M20 3v6" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round"/></svg><b>Calendário escolar</b><span>Provas, feriados e eventos</span></button>
+        <button class="atalho" data-painel="cardapio" aria-expanded="false" aria-controls="painel"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 4v22M5 4v6a3 3 0 0 0 6 0V4M21 26V4c-3 2-4 6-4 10h4" fill="none" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Cardápio da semana</b><span>Lanche e almoço do integral</span></button>
+        <button class="atalho" data-painel="material" aria-expanded="false" aria-controls="painel"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 24 20 10l4 4L10 28H6z" fill="none" stroke="#F5C518" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 6l6 6" stroke="#F5C518" stroke-width="2.5"/></svg><b>Lista de material</b><span>Por série, para 2027</span></button>
       </div>
-      <p class="nota-demo" id="nota-demo" aria-live="polite"></p>
+      <div class="painel-area" id="painel" tabindex="-1" hidden></div>
     </div>
   </section>
 
@@ -382,7 +406,7 @@ footer .marca small{color:#B9C7BF}
     </div>
     <div class="conceito">
       <span>Projeto conceito: escola, endereço, contatos e notícias fictícios, criados para portfólio.</span>
-      <span>Desenvolvido por Antônio Vinicius Lima Lira</span>
+      <span>Desenvolvido por <a href="https://antonio-vinicius-lima-lira.github.io/" style="color:inherit">Antônio Vinicius Lima Lira</a></span>
     </div>
   </div>
 </footer>
@@ -418,8 +442,29 @@ footer .marca small{color:#B9C7BF}
   var sel=document.getElementById('serie-form');
   anos.forEach(function(a,k){var o=document.createElement('option');o.textContent=a+(k<9?" do Fundamental":" do Médio");sel.appendChild(o)});
 
-  var nota=document.getElementById('nota-demo');
-  document.querySelectorAll('.atalho').forEach(function(b){b.addEventListener('click',function(){nota.textContent="Neste site de exemplo, nada abre. No site real, "+b.dataset.msg})});
+  /* atalhos: cada botão abre um painel com dados de exemplo */
+  function tabela(cab,linhas){return '<div class="rolar"><table><thead><tr>'+cab.map(function(c){return '<th scope="col">'+c+'</th>'}).join('')+'</tr></thead><tbody>'+linhas.map(function(l){return '<tr>'+l.map(function(c,i){return i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+  var materiais={
+    f1:["2 cadernos grandes de capa dura","Lápis, borracha e apontador com depósito","Caixa de lápis de cor","Tesoura sem ponta","Cola branca","Agenda escolar"],
+    f2:["1 caderno por disciplina ou fichário","Canetas azul, preta e vermelha","Régua, esquadros, compasso e transferidor","Calculadora simples","Dicionário de português"],
+    em:["Fichário com divisórias","Canetas azul e preta","Calculadora científica","Pasta para os simulados","Bloco para redação"]
+  };
+  var paineis={
+    boletim:function(){return '<h3>Boletim</h3><p>Aluno de exemplo, 6º ano. Média para aprovação: 7,0.</p>'+tabela(['Disciplina','1º bim.','2º bim.','3º bim.','4º bim.','Faltas'],[['Português','7,5','8,0','8,5','8,0','2'],['Matemática','6,5','7,0','7,5','8,0','3'],['Ciências','8,0','8,5','9,0','8,5','1'],['História','7,0','8,0','7,5','8,5','2'],['Geografia','8,5','8,0','8,0','9,0','0'],['Inglês','9,0','8,5','9,0','9,5','1']])},
+    calendario:function(){return '<h3>Calendário 2027</h3><p>Datas de exemplo.</p>'+tabela(['Data','Evento'],[['1º de fevereiro','Início das aulas'],['8 a 10 de fevereiro','Recesso de Carnaval'],['12 a 16 de abril','Provas do 1º bimestre'],['21 a 25 de junho','Provas do 2º bimestre'],['1º a 30 de julho','Férias'],['20 a 24 de setembro','Provas do 3º bimestre'],['12 de novembro','Feira de ciências'],['29 de novembro a 3 de dezembro','Provas do 4º bimestre']])},
+    cardapio:function(){return '<h3>Cardápio da semana</h3><p>Avise a secretaria se o aluno tiver alergia ou restrição alimentar.</p>'+tabela(['Dia','Lanche','Almoço do integral'],[['Segunda','Banana e bolo de milho','Frango assado, arroz, feijão e salada'],['Terça','Cuscuz com ovo','Carne moída com legumes, arroz e feijão'],['Quarta','Vitamina de mamão','Peixe ao forno, arroz de cuxá e salada'],['Quinta','Tapioca com queijo','Macarrão ao molho com frango'],['Sexta','Salada de frutas','Feijão tropeiro, arroz e couve']])},
+    material:function(){return '<h3>Lista de material 2027</h3><label for="mat">Escolha a série</label><select id="mat">'+anos.map(function(a,k){return '<option value="'+(k<5?'f1':k<9?'f2':'em')+'">'+a+(k<9?' do Fundamental':' do Médio')+'</option>'}).join('')+'</select><ul id="mat-lista"></ul>'}
+  };
+  var painel=document.getElementById('painel'),atalhos=document.querySelectorAll('.atalho');
+  function listar(){var m=document.getElementById('mat');document.getElementById('mat-lista').innerHTML=materiais[m.value].map(function(x){return '<li>'+x+'</li>'}).join('')}
+  atalhos.forEach(function(b){b.addEventListener('click',function(){
+    var ja=b.getAttribute('aria-expanded')==='true';
+    atalhos.forEach(function(o){o.setAttribute('aria-expanded','false')});
+    painel.hidden=ja;if(ja)return;
+    b.setAttribute('aria-expanded','true');painel.innerHTML=paineis[b.dataset.painel]();
+    if(b.dataset.painel==='material'){document.getElementById('mat').addEventListener('change',listar);listar()}
+    painel.focus({preventScroll:true});painel.scrollIntoView({block:'nearest'});
+  })});
 
   var bm=document.querySelector('.abrir-menu'),menu=document.getElementById('menu');
   bm.addEventListener('click',function(){var a=menu.classList.toggle('aberto');bm.setAttribute('aria-expanded',a);bm.textContent=a?'Fechar':'Menu'});
@@ -434,7 +479,7 @@ footer .marca small{color:#B9C7BF}
     if(d.length<10||d.length>11){marcar(f.tel,'Informe o telefone com DDD.');ok=false}else marcar(f.tel,'');
     if(!ok){f.querySelector('[aria-invalid="true"]').focus();return}
     var c=document.getElementById('confirmacao');
-    c.innerHTML='<b>Pedido de visita recebido.</b> A secretaria vai ligar para confirmar o dia e o horário, no período da '+f.periodo.value.toLowerCase()+'.';
+    c.innerHTML='<b>Pedido preenchido.</b> Este é um site de exemplo, então nada foi enviado. No site real, a secretaria ligaria para confirmar a visita no período da '+f.periodo.value.toLowerCase()+'.';
     c.classList.add('visivel');f.reset();
   });
 })();
